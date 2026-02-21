@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lets Connect</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+
+    <div class="app-shell">
+
+        <!-- ─── LEFT SIDEBAR ─── -->
+        <aside class="sidebar">
+
+            <!-- Header -->
+            <div class="sidebar-header">
+                <div class="avatar hdr-avatar">
+                    <img src="https://api.dicebear.com/7.x/thumbs/svg?seed=me" alt="Me" />
+                </div>
+                <span class="hdr-title">Lets Connect</span>
+                <div class="hdr-icons">
+                    <button class="icon-btn" title="New chat" onclick="showToast('New chat')"><i
+                            class="fa-solid fa-pen-to-square"></i></button>
+                    <button class="icon-btn" title="Menu" onclick="toggleSideMenu()"><i
+                            class="fa-solid fa-ellipsis-vertical"></i></button>
+                    <!-- Side menu -->
+                    <div class="side-menu hidden" id="sideMenu">
+                        <ul>
+                            <li onclick="showToast('New group')">New group</li>
+                            <li onclick="showTab('starred')">Starred messages</li>
+                            <li onclick="showToast('Settings')">Settings</li>
+                            <li onclick="showToast('Profile')">Profile</li>
+                            <li onclick="showToast('Logout')">Log out</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search or start new chat"
+                    oninput="filterChats(this.value)" />
+            </div>
+
+            <!-- Tab Bar -->
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="chats" onclick="showTab('chats')">
+                    <i class="fa-solid fa-message"></i><span>Chats</span>
+                </button>
+                <button class="tab-btn" data-tab="status" onclick="showTab('status')">
+                    <i class="fa-solid fa-circle-dot"></i><span>Status</span>
+                </button>
+                <button class="tab-btn" data-tab="communities" onclick="showTab('communities')">
+                    <i class="fa-solid fa-users"></i><span>Communities</span>
+                </button>
+                <button class="tab-btn" data-tab="calls" onclick="showTab('calls')">
+                    <i class="fa-solid fa-phone"></i><span>Calls</span>
+                </button>
+                <button class="tab-btn" data-tab="starred" onclick="showTab('starred')">
+                    <i class="fa-solid fa-star"></i><span>Starred</span>
+                </button>
+            </div>
+
+            <!-- ─── TAB PANELS ─── -->
+
+            <!-- CHATS -->
+            <div class="tab-panel active" id="tab-chats">
+                <div class="chat-list" id="chatList"></div>
+            </div>
+
+            <!-- STATUS -->
+            <div class="tab-panel" id="tab-status">
+                <div class="status-my">
+                    <div class="status-avatar-ring">
+                        <div class="avatar">
+                            <img src="https://api.dicebear.com/7.x/thumbs/svg?seed=me" alt="Me" />
+                        </div>
+                        <span class="status-add-icon"><i class="fa-solid fa-plus"></i></span>
+                    </div>
+                    <div>
+                        <p class="status-name">My Status</p>
+                        <p class="status-time">Add to my status</p>
+                    </div>
+                </div>
+
+                <p class="section-label">Recent updates</p>
+                <div id="statusList"></div>
+            </div>
+
+            <!-- COMMUNITIES -->
+            <div class="tab-panel" id="tab-communities">
+                <div class="communities-header">
+                    <i class="fa-solid fa-users-rectangle comm-icon"></i>
+                    <div>
+                        <p class="comm-title">Stay connected with a community</p>
+                        <p class="comm-sub">Communities bring members of a group together. Find yours, or start a new
+                            one.</p>
+                    </div>
+                </div>
+                <div id="communityList"></div>
+                <button class="create-comm-btn" onclick="showToast('Create Community')">
+                    <i class="fa-solid fa-plus"></i> Create a community
+                </button>
+            </div>
+
+            <!-- CALLS -->
+            <div class="tab-panel" id="tab-calls">
+                <div class="calls-header">
+                    <span>Recent</span>
+                    <button class="icon-btn" onclick="showToast('New call')"><i
+                            class="fa-solid fa-phone-plus"></i></button>
+                </div>
+                <div id="callsList"></div>
+            </div>
+
+            <!-- STARRED MESSAGES -->
+            <div class="tab-panel" id="tab-starred">
+                <div id="starredList"></div>
+            </div>
+
+        </aside>
+
+        <!-- ─── RIGHT PANEL (Chat window) ─── -->
+        <main class="main-panel">
+
+            <!-- Empty state -->
+            <div class="welcome-state" id="welcomeState">
+                <svg class="wa-big-logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="24" cy="24" r="24" fill="#25D366" />
+                    <path
+                        d="M34.9 13.1A14.7 14.7 0 0 0 24 9C16.3 9 10 15.3 10 23a13.9 13.9 0 0 0 2 7.1L9.5 39l9.1-2.4A14.8 14.8 0 0 0 24 38c7.7 0 14-6.3 14-14a13.9 13.9 0 0 0-3.1-10.9zm-10.9 21.5a12.3 12.3 0 0 1-6.3-1.7l-.4-.3-4.4 1.2 1.2-4.3-.3-.5A12.2 12.2 0 0 1 11.9 23c0-6.7 5.5-12.2 12.2-12.2A12.2 12.2 0 0 1 36.2 23c0 6.7-5.5 12.2-12.2 12.2zm6.7-9.1c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.5-.2.2-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7.2-.6c0-.2-.1-.5-.2-.7l-1-2.5c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.2 0 1.9 1.4 3.7 1.5 3.9.2.2 2.7 4.1 6.5 5.8.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"
+                        fill="#fff" />
+                </svg>
+                <h2>Lets Connect</h2>
+                <p>Send and receive messages without keeping your phone online.<br />Use Lets Connect on up to 4 linked
+                    devices and 1 phone at the same time.</p>
+                <div class="lock-notice"><i class="fa-solid fa-lock"></i> End-to-end encrypted</div>
+            </div>
+
+            <!-- Active Chat -->
+            <div class="chat-window hidden" id="chatWindow">
+                <!-- Chat header -->
+                <div class="chat-header">
+                    <button class="back-btn icon-btn" onclick="closeChat()"><i
+                            class="fa-solid fa-arrow-left"></i></button>
+                    <div class="avatar" id="chatAvatar"></div>
+                    <div class="chat-header-info">
+                        <p class="chat-hdr-name" id="chatHdrName"></p>
+                        <p class="chat-hdr-status" id="chatHdrStatus">online</p>
+                    </div>
+                    <div class="chat-hdr-actions">
+                        <button class="icon-btn" onclick="showToast('Video call')"><i
+                                class="fa-solid fa-video"></i></button>
+                        <button class="icon-btn" onclick="showToast('Voice call')"><i
+                                class="fa-solid fa-phone"></i></button>
+                        <button class="icon-btn" onclick="showToast('Search chat')"><i
+                                class="fa-solid fa-magnifying-glass"></i></button>
+                        <button class="icon-btn" onclick="showToast('More options')"><i
+                                class="fa-solid fa-ellipsis-vertical"></i></button>
+                    </div>
+                </div>
+
+                <!-- Messages area -->
+                <div class="messages-area" id="messagesArea"></div>
+
+                <!-- Message input -->
+                <div class="msg-input-bar">
+                    <button class="icon-btn emoji-btn" onclick="showToast('Emoji')"><i
+                            class="fa-regular fa-face-smile"></i></button>
+                    <button class="icon-btn" onclick="showToast('Attach file')"><i
+                            class="fa-solid fa-paperclip"></i></button>
+                    <input type="text" id="msgInput" class="msg-input" placeholder="Type a message"
+                        onkeydown="handleEnter(event)" />
+                    <button class="icon-btn send-btn" id="sendBtn" onclick="sendMessage()">
+                        <i class="fa-solid fa-paper-plane" id="sendIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ─── TOAST ─── -->
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- ─── STATUS VIEWER OVERLAY ─── -->
+    <div class="overlay hidden" id="statusOverlay" onclick="closeStatusViewer()">
+        <div class="status-modal" onclick="event.stopPropagation()">
+            <div class="status-progress-bar">
+                <div class="status-progress-fill" id="statusFill"></div>
+            </div>
+            <div class="status-modal-header">
+                <div class="avatar"><img id="statusViewAvatar" src="" alt="" /></div>
+                <div>
+                    <p id="statusViewName" class="status-name"></p>
+                    <p id="statusViewTime" class="status-time"></p>
+                </div>
+                <button class="icon-btn close-btn" onclick="closeStatusViewer()"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="status-modal-body">
+                <p id="statusViewMsg" class="status-view-msg"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
